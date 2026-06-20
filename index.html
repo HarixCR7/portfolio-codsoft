@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harish V — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #f0f4ff;
+      --surface:  #ffffff;
+      --surface2: #e8eeff;
+      --border:   #c5d0f5;
+      --blue:     #1a56db;
+      --blue2:    #3b7cf4;
+      --cyan:     #00b4d8;
+      --dark:     #0a0f2e;
+      --text:     #1e2a4a;
+      --muted:    #5a6a8a;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* grid overlay on body */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(26,86,219,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,86,219,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    * { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 6%;
+      background: rgba(240,244,255,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--blue);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: var(--cyan); }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+
+    .nav-cta:hover { background: var(--blue2) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 9rem 6% 5rem;
+      background: linear-gradient(135deg, #e8f0ff 0%, #f0f4ff 60%, #e0f7fc 100%);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      width: 100%;
+    }
+
+    .hero-text { max-width: 580px; }
+
+    .mono {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mono::before {
+      content: '>';
+      color: var(--blue);
+      font-size: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .blue { color: var(--blue); }
+    .hero h1 .cyan { color: var(--cyan); }
+
+    .hero-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--cyan);
+      padding-left: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+      max-width: 460px;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s;
+    }
+
+    .btn-blue:hover { background: var(--blue2); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--blue); color: var(--white); }
+
+    /* hero graphic */
+    .hero-graphic {
+      flex-shrink: 0;
+      width: 340px;
+      height: 340px;
+      position: relative;
+    }
+
+    .hex-bg {
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hex-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(0,180,216,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(26,86,219,0.1) 0%, transparent 50%);
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px; height: 18px;
+      border-color: var(--cyan);
+      border-style: solid;
+    }
+
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    .scan-line {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.5;
+      animation: scan 3s ease-in-out infinite;
+    }
+
+    @keyframes scan {
+      0%   { top: 10%; }
+      50%  { top: 90%; }
+      100% { top: 10%; }
+    }
+
+    .status-dot {
+      position: absolute;
+      top: 14px; right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--blue);
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--dark);
+      padding: 1.5rem 6%;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 1rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      max-width: 200px;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat strong {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.8rem;
+      color: var(--cyan);
+    }
+
+    .stat span { font-size: 0.75rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5.5rem 6%; }
+
+    .sec-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sec-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.5px;
+    }
+
+    .sec-sub { color: var(--muted); font-size: 0.95rem; max-width: 500px; margin-bottom: 3rem; }
+
+    .divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ── ABOUT ── */
+    .about-inner {
+      display: flex;
+      gap: 4rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .about-img-wrap {
+      flex-shrink: 0;
+      width: 260px;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-img::after {
+      content: 'HARISH V';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,86,219,0.85));
+      color: white;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      padding: 1rem 0.75rem 0.75rem;
+      text-align: center;
+    }
+
+    .about-meta {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .meta-row span:first-child { color: var(--muted); }
+    .meta-row span:last-child  { color: var(--blue); font-weight: 600; }
+
+    .about-text { flex: 1; min-width: 260px; }
+
+    .about-text p { color: var(--muted); margin-bottom: 1.1rem; font-size: 0.97rem; line-height: 1.8; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+    .tag {
+      background: rgba(26,86,219,0.07);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 3px;
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-bg { background: var(--dark); }
+    .skills-bg .sec-title { color: var(--white); }
+    .skills-bg .sec-sub   { color: rgba(255,255,255,0.45); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .skill-card:hover { border-color: rgba(0,180,216,0.4); transform: translateY(-3px); }
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon { font-size: 2rem; margin-bottom: 0.9rem; }
+    .skill-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; letter-spacing: 0.5px; }
+    .skill-card p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+    .skill-bar-wrap { margin-top: 1rem; }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-family: 'Share Tech Mono', monospace;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      border-radius: 2px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(26,86,219,0.1);
+    }
+
+    .project-thumb {
+      height: 170px;
+      background: linear-gradient(135deg, #e8f0ff, #dceeff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .project-type {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: var(--dark);
+      color: var(--cyan);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+
+    .project-num {
+      position: absolute;
+      bottom: 10px; right: 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(26,86,219,0.1);
+      line-height: 1;
+    }
+
+    .project-body { padding: 1.4rem; }
+    .project-body h3 { font-size: 0.97rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .project-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.1rem; }
+
+    .project-links { display: flex; gap: 0.75rem; }
+
+    .project-links a {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--blue);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.85rem;
+      border-radius: 3px;
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .project-links a:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+    /* ── RESUME ── */
+    .resume-bg { background: var(--surface2); }
+
+    .resume-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resume-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .resume-text h3 { font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .resume-text p { color: var(--muted); font-size: 0.88rem; }
+
+    .resume-tag {
+      display: inline-block;
+      background: rgba(26,86,219,0.07);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 3px;
+      margin-right: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .resume-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.9rem 1.8rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .resume-download:hover { background: var(--blue2); }
+    .resume-download::before { content: '⬇'; }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 16px rgba(26,86,219,0.08);
+    }
+
+    .contact-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .contact-item h4 { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--cyan); margin-bottom: 0.2rem; letter-spacing: 1px; }
+    .contact-item p { font-size: 0.9rem; color: var(--text); font-weight: 600; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+    }
+
+    .contact-form button {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.5px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover { background: var(--blue2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 2rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--cyan); }
+
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-family: 'Share Tech Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column-reverse; text-align: center; }
+      .hero-btns  { justify-content: center; }
+      .hero-graphic { width: 240px; height: 240px; }
+      .hex-bg { font-size: 5rem; }
+      .about-inner { flex-direction: column; }
+      .about-img-wrap { width: 100%; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .stats-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">HV<span>_</span>MECH</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#resume" class="nav-cta">Resume</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="mono">SYSTEM ONLINE · BE MECHATRONICS · YEAR 01</div>
+        <h1>Harish <span class="blue">V</span><span class="cyan">.</span></h1>
+        <div class="hero-role">// Mechatronics Engineer · Robotics Builder</div>
+        <p>1st year BE Mechatronics student building sensor-based robots and embedded systems. I bridge the gap between circuits, code, and motion.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-blue">View projects</a>
+          <a href="#contact" class="btn-outline">Get in touch →</a>
+        </div>
+      </div>
+      <div class="hero-graphic">
+        <div class="hex-bg">
+          🤖
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-line"></div>
+          <div class="status-dot"><span class="dot"></span>ACTIVE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><strong>3+</strong><span>Sensor robots built</span></div>
+    <div class="stat"><strong>1st</strong><span>Year UG student</span></div>
+    <div class="stat"><strong>BE</strong><span>Mechatronics</span></div>
+    <div class="stat"><strong>Salem</strong><span>Tamil Nadu, IN</span></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-eyebrow">WHO I AM</div>
+    <h2 class="sec-title">About me</h2>
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <div class="about-img">🧑</div>
+        <div class="about-meta">
+          <div class="meta-row"><span>NAME</span><span>Harish V</span></div>
+          <div class="meta-row"><span>DEGREE</span><span>BE Mechatronics</span></div>
+          <div class="meta-row"><span>YEAR</span><span>1st Year UG</span></div>
+          <div class="meta-row"><span>LOCATION</span><span>Salem, TN</span></div>
+          <div class="meta-row"><span>STATUS</span><span style="color:#22c55e">● Open to work</span></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>Hey! I'm Harish V, a 1st year UG student pursuing BE Mechatronics in Salem, Tamil Nadu. I'm passionate about robotics, automation, and building systems that bridge the physical and digital worlds.</p>
+        <p>I've already started hands-on project work — building sensor-based robots that respond to the real environment. I love working with microcontrollers, sensors, and motors to create things that actually move and react.</p>
+        <p>Outside of engineering, I enjoy watching football, tinkering with electronics, and learning more about AI-driven robotics and automation systems.</p>
+        <div class="tags">
+          <span class="tag">ARDUINO</span>
+          <span class="tag">SENSORS</span>
+          <span class="tag">ROBOTICS</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">PYTHON</span>
+          <span class="tag">ELECTRONICS</span>
+          <span class="tag">CAD BASICS</span>
+          <span class="tag">PROBLEM SOLVING</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-bg">
+    <div class="sec-eyebrow" style="color:var(--cyan)">CAPABILITIES</div>
+    <h2 class="sec-title">My skills</h2>
+    <p class="sec-sub">Engineering skills and tools I have been building since day one.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <h3>ROBOTICS</h3>
+        <p>Designing and assembling robots with motor control, chassis, and actuation systems.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📡</div>
+        <h3>SENSORS & ELECTRONICS</h3>
+        <p>Working with ultrasonic, IR, temperature, and motion sensors in real circuits.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔌</div>
+        <h3>ARDUINO / MCU</h3>
+        <p>Programming Arduino boards to control sensors, motors, and outputs using C/C++.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>78%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <h3>PYTHON</h3>
+        <p>Basic scripting, automation, and data handling for engineering applications.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>CAD BASICS</h3>
+        <p>Creating mechanical part models and assemblies using beginner-level CAD tools.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💡</div>
+        <h3>CIRCUIT DESIGN</h3>
+        <p>Breadboard prototyping, reading schematics, and basic PCB layout concepts.</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>PROFICIENCY</span><span>70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-eyebrow">WHAT I'VE BUILT</div>
+    <h2 class="sec-title">Projects</h2>
+    <p class="sec-sub">Hands-on sensor robots and engineering builds from my 1st year.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb">🤖<span class="project-type">SENSOR_ROBOT</span><span class="project-num">01</span></div>
+        <div class="project-body">
+          <h3>Obstacle Avoiding Robot</h3>
+          <p>Autonomous robot using Arduino and ultrasonic sensor that detects and avoids obstacles in real time without human input.</p>
+          <div class="project-links"><a href="#">VIEW</a><a href="#">GITHUB</a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🌡️<span class="project-type">SENSOR_BOT</span><span class="project-num">02</span></div>
+        <div class="project-body">
+          <h3>Temperature Monitor Bot</h3>
+          <p>Reads ambient temperature via DHT11 sensor and triggers a cooling fan automatically when heat exceeds a set threshold.</p>
+          <div class="project-links"><a href="#">VIEW</a><a href="#">GITHUB</a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🚗<span class="project-type">LINE_FOLLOWER</span><span class="project-num">03</span></div>
+        <div class="project-body">
+          <h3>Line Following Robot</h3>
+          <p>IR sensor-based robot that follows a black line on a white surface, demonstrating feedback-controlled motor behaviour.</p>
+          <div class="project-links"><a href="#">VIEW</a><a href="#">GITHUB</a></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">📋<span class="project-type">PORTFOLIO</span><span class="project-num">04</span></div>
+        <div class="project-body">
+          <h3>Personal Portfolio Website</h3>
+          <p>This site — a futuristic blue-theme portfolio built with HTML and CSS to showcase my engineering projects and skills.</p>
+          <div class="project-links"><a href="#">LIVE</a><a href="#">GITHUB</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- RESUME -->
+  <section id="resume" class="resume-bg">
+    <div class="sec-eyebrow">MY BACKGROUND</div>
+    <h2 class="sec-title">Resume</h2>
+    <p class="sec-sub">Download my resume to see my full background, projects, and skill set.</p>
+    <div class="resume-card">
+      <div class="resume-text">
+        <h3>Harish V — Mechatronics Engineer</h3>
+        <p style="margin-bottom:0.6rem">1st Year UG · BE Mechatronics · Salem, Tamil Nadu · Open to internships</p>
+        <span class="resume-tag">ARDUINO</span>
+        <span class="resume-tag">SENSOR ROBOTS</span>
+        <span class="resume-tag">C/C++</span>
+        <span class="resume-tag">PYTHON</span>
+        <span class="resume-tag">ELECTRONICS</span>
+      </div>
+      <a href="resume.pdf" download class="resume-download">Download Resume (PDF)</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-eyebrow">GET IN TOUCH</div>
+    <h2 class="sec-title">Contact me</h2>
+    <p class="sec-sub">Have a project or collaboration in mind? I'd love to hear from you.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><h4>EMAIL</h4><p>harish@example.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>PHONE</h4><p>+91 98765 43210</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>LOCATION</h4><p>Salem, Tamil Nadu, India</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div><h4>LINKEDIN</h4><p>linkedin.com/in/harishv</p></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your name" />
+        <input type="email" placeholder="Your email" />
+        <input type="text" placeholder="Subject" />
+        <textarea rows="5" placeholder="Your message..."></textarea>
+        <button>Send message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#home" class="footer-logo">HV<span>_MECH</span></a>
+    <p class="footer-copy">© 2026 HARISH V · ALL RIGHTS RESERVED</p>
+    <div class="footer-links">
+      <a href="#">GITHUB</a>
+      <a href="#">LINKEDIN</a>
+      <a href="#">TWITTER</a>
+    </div>
+  </footer>
+
+</body>
+</html>
